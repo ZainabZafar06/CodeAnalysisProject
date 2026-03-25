@@ -1,50 +1,80 @@
-# Simple Employee Management System (Buggy Version)
+from typing import List, Dict
 
-# BUG 1: Global variable (bad practice)
-employees = []
+# BUG 1: Using undefined variable
+def get_undefined_var():
+    return x  # x is not defined
 
-# Function to add employee
-def add_employee(name, salary):
+# BUG 2: Division by zero
+def divide_by_zero():
+    a = 10
+    return a / 0  # Division by zero
 
-    # BUG 2: No input validation
-    employee = {
-        "name": name,
-        "salary": salary
-    }
+# BUG 3: Index out of range
+def get_item_from_list():
+    lst = [1, 2, 3]
+    return lst[5]  # IndexError
 
-    employees.append(employee)
+# BUG 4: Function with unreachable code (Python static analyzers detect as bug)
+def unreachable_code():
+    return 1
+    x = 10  # unreachable
 
+# BUG 5: Wrong function call (TypeError)
+def wrong_function_call():
+    s = "hello"
+    return s(5)  # TypeError: 'str' object not callable
 
-# Function to get employee by index
-def get_employee(index):
+# BUG 6: Attribute error
+def attribute_error_bug():
+    a = 5
+    return a.append(10)  # int has no attribute 'append'
 
-    # BUG 3: No boundary check
-    return employees[index]
+# BUG 7: KeyError
+def key_error_bug():
+    d = {"a": 1}
+    return d["b"]  # KeyError
 
-
-# Function to calculate average salary
-def calculate_average_salary():
-
-    total = 0
-
-    # BUG 4: Loop error + division by zero
-    for i in range(len(employees) + 1):
-        total += employees[i]["salary"]
-
-    return total / len(employees)
-
-
-# Function to delete employee
-def delete_employee(index):
-
-    # BUG 5: Wrong deletion logic
-    employees.pop()
-
+# BUG 8: Unpacking error
+def unpacking_error_bug():
+    a, b = [1]  # ValueError: not enough values to unpack
 
 # Test calls
-add_employee("Ali", 50000)
-add_employee("Sara", 60000)
+try:
+    get_undefined_var()
+except NameError:
+    pass
 
-print(get_employee(5))  # invalid index
-print(calculate_average_salary())
-delete_employee(0)
+try:
+    divide_by_zero()
+except ZeroDivisionError:
+    pass
+
+try:
+    get_item_from_list()
+except IndexError:
+    pass
+
+try:
+    unreachable_code()
+except Exception:
+    pass
+
+try:
+    wrong_function_call()
+except TypeError:
+    pass
+
+try:
+    attribute_error_bug()
+except AttributeError:
+    pass
+
+try:
+    key_error_bug()
+except KeyError:
+    pass
+
+try:
+    unpacking_error_bug()
+except ValueError:
+    pass
